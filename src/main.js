@@ -7,7 +7,7 @@ const canvas = document.querySelector("canvas")
 
 const video = document.createElement("video")
 const videoCanvas = document.createElement("canvas")
-const videoCtx = videoCanvas.getContext("2d")
+const videoCtx = videoCanvas.getContext("2d", { willReadFrequently: true })
 navigator.mediaDevices.getUserMedia({ video: true }).then(function (stream) {
     video.srcObject = stream
     video.setAttribute("playsinline", true)
@@ -41,7 +41,7 @@ startButton.addEventListener("click", () => {
     QRCode.toCanvas(
         canvas,
         [{ data: new TextEncoder().encode(input), mode: "byte" }],
-        { version: 10, errorCorrectionLevel: "H" },
+        { version: 4, errorCorrectionLevel: "H" },
         (error) => {
             if (error) console.error(error)
             console.log("success!")
